@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Race/Ethnicity Predictor</title>
+</head>
+<body>
+    <h1>Predict Student Race/Ethnicity Group</h1>
+    <form action="/predict" method="post">
+        Gender: 
+        <select name="gender" required>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+        </select><br><br>
+
+        Parental Level of Education: 
+        <select name="parental_edu" required>
+            <option value="some high school">Some High School</option>
+            <option value="high school">High School</option>
+            <option value="some college">Some College</option>
+            <option value="associate's degree">Associate's Degree</option>
+            <option value="bachelor's degree">Bachelor's Degree</option>
+            <option value="master's degree">Master's Degree</option>
+        </select><br><br>
+
+        Lunch Type: 
+        <select name="lunch" required>
+            <option value="standard">Standard</option>
+            <option value="free/reduced">Free/Reduced</option>
+        </select><br><br>
+
+        Test Preparation Course: 
+        <select name="test_prep" required>
+            <option value="none">None</option>
+            <option value="completed">Completed</option>
+        </select><br><br>
+
+        Math Score (0-100): <input type="number" name="math" min="0" max="100" required><br><br>
+        Reading Score (0-100): <input type="number" name="reading" min="0" max="100" required><br><br>
+        Writing Score (0-100): <input type="number" name="writing" min="0" max="100" required><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Group: {{ prediction }}</h2>
+        <p style="font-size: 14px; color: #555; margin-top: 15px;">
+            {{ disclaimer }}
+        </p>
+    {% endif %}
+</body>
+</html>
